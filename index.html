@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="google-site-verification" content="XAYzN44_3YP0UVAoyo46BsnMbNFbwNXLUA_SDPIEsuc" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Rehmat-O-Noor Foundation</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@1,300;1,400;1,500&family=Raleway:ital,wght@1,600;1,700;1,800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="images/logo.png.png" sizes="any">
+
+    <style>
+        /* ============================================================
+           Reset & Variables
+        ============================================================ */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        :root {
+            --deep:      #1A3D20;
+            --forest:    #2D5A30;
+            --mid:       #3D6B3F;
+            --sage:      #6A9B6C;
+            --pale:      #C4D9C4;
+            --cream:     #F4F0E6;
+            --cream-d:   #EAE5D6;
+            --white:     #FFFFFF;
+            --ink:       #1C3820;
+            --muted:     #5A7060;
+            --nav-h:     72px;
+            --ease:      cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--ink);
+            background: var(--cream);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============================================================
+           Navbar
+        ============================================================ */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--nav-h);
+            z-index: 9000;
+            /* Background is set entirely via JS for real-time color interpolation */
+            background: transparent;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+            border-bottom: none;
+            box-shadow: none;
+        }
+
+        /* ── Smooth transitions on all nav children (text/icon color) ── */
+        .nav-link,
+        .nav-logo-name,
+        .nav-phone,
+        .nav-toggle,
+        .nav-logo img {
+            transition: color 0.55s var(--ease),
+                        border-color 0.55s var(--ease),
+                        filter 0.55s var(--ease),
+                        background 0.2s var(--ease);
+        }
+
+        /* ── Dark-zone text overrides (backgrounds done by JS) ───── */
+        nav.mode-dark .nav-link       { color: rgba(255,255,255,0.88); }
+        nav.mode-dark .nav-link:hover { background: rgba(255,255,255,0.1); color: #fff; }
+        nav.mode-dark .nav-logo-name  { color: rgba(255,255,255,0.92); }
+        nav.mode-dark .nav-phone      { border-color: rgba(255,255,255,0.28); color: rgba(255,255,255,0.8); }
+        nav.mode-dark .nav-toggle     { border-color: rgba(255,255,255,0.28); color: #fff; }
+        nav.mode-dark .nav-logo img   { filter: brightness(0) invert(1) opacity(0.88); }
+
+        .nav-inner {
+            max-width: 1300px;
+            margin: 0 auto;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 0 2.5rem;
+        }
+
+        .nav-left  { display: flex; align-items: center; gap: 0.15rem; }
+        .nav-right { display: flex; align-items: center; gap: 0.4rem; justify-content: flex-end; }
+
+        .nav-link {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            letter-spacing: 0.005em;
+            transition: background 0.2s, color 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: rgba(26,61,32,0.06);
+            color: var(--forest);
+        }
+
+        /* Center logo */
+        .nav-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            gap: 1px;
+        }
+
+        .nav-logo img {
+            height: 38px;
+            width: auto;
+            transition: transform 0.3s var(--ease);
+        }
+
+        .nav-logo:hover img { transform: scale(1.05); }
+
+        .nav-logo-name {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: 0.04em;
+        }
+
+        /* Phone circle */
+        .nav-phone {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(26,61,32,0.28);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 0.78rem;
+            transition: all 0.22s;
+            flex-shrink: 0;
+        }
+
+        .nav-phone:hover {
+            background: rgba(26,61,32,0.06);
+            border-color: var(--forest);
+            color: var(--forest);
+        }
+
+        /* Donate pill */
+        .nav-donate {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--deep);
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 0.55rem 1.3rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            letter-spacing: 0.01em;
+            transition: background 0.22s, transform 0.22s, box-shadow 0.22s;
+            white-space: nowrap;
+        }
+
+        .nav-donate:hover {
+            background: var(--forest);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(26,61,32,0.3);
+        }
+
+        /* Mobile toggle */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: 1.5px solid rgba(26,61,32,0.22);
+            border-radius: 8px;
+            width: 38px; height: 38px;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--ink);
+        }
+
+        /* Mobile dropdown */
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            position: fixed;
+            top: var(--nav-h);
+            left: 0; right: 0;
+            background: rgba(244,240,230,0.98);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(26,61,32,0.08);
+            padding: 0.75rem 1.5rem 1.5rem;
+            z-index: 8999;
+            gap: 0.25rem;
+            box-shadow: 0 8px 32px rgba(26,61,32,0.08);
+        }
+
+        .mobile-nav.open { display: flex; }
+
+        .mobile-nav a {
+            color: var(--ink);
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            padding: 0.7rem 1rem;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .mobile-nav a:hover { background: rgba(26,61,32,0.06); }
+
+        /* ============================================================
+           Hero
+        ============================================================ */
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            padding: var(--nav-h) 5% 4rem;
+
+            /* Cream/whitish at top → rich dark green at bottom */
+            background: linear-gradient(180deg,
+                #F5F4EE  0%,
+                #EDF0E6  7%,
+                #DDEBD2 15%,
+                #C4DFB4 24%,
+                #A3CE93 34%,
+                #7BB870 44%,
+                #559D55 54%,
+                #3A8038 64%,
+                #276427 74%,
+                #1A4E1A 84%,
+                #123C12 100%
+            );
+        }
+
+        /* Islamic background pattern */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('images/background%20pattern.avif');
+            background-size: 380px auto;
+            background-repeat: repeat;
+            background-position: top center;
+            opacity: 0.40;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Arabic calligraphy — hidden, replaced by single centered watermark */
+        .ar-left, .ar-right { display: none; }
+
+        /* رحمت و نور — full name, single centered watermark */
+        .ar-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(90px, 20vw, 320px);
+            font-weight: 900;
+            color: rgba(26,61,32,0.18);
+            pointer-events: none;
+            user-select: none;
+            line-height: 1.15;
+            white-space: nowrap;
+            width: auto;
+            z-index: 1;
+            direction: rtl;
+            text-align: center;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 560px) {
+            .ar-watermark { font-size: clamp(40px, 12vw, 100px); }
+        }
+
+        /* ── Shine / gloss overlay ── */
+        @keyframes heroShimmer {
+            0%   { transform: translateX(-120%) skewX(-18deg); }
+            100% { transform: translateX(220%)  skewX(-18deg); }
+        }
+
+        .hero-shine {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        /* Static glow — top-center light source */
+        .hero-shine::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 45% at 50% 0%,  rgba(255,255,255,0.18) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 30% at 20% 10%, rgba(200,255,210,0.12) 0%, transparent 60%),
+                linear-gradient(160deg, rgba(255,255,255,0.10) 0%, transparent 45%);
+        }
+
+        /* Animated sweep shimmer */
+        .hero-shine::after {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0;
+            width: 35%;
+            background: linear-gradient(90deg,
+                transparent 0%,
+                rgba(255,255,255,0.07) 40%,
+                rgba(255,255,255,0.14) 50%,
+                rgba(255,255,255,0.07) 60%,
+                transparent 100%
+            );
+            animation: heroShimmer 5s ease-in-out infinite;
+        }
+
+        /* Bottom fade — smooth blend into next section */
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 320px;
+            background: linear-gradient(to bottom,
+                rgba(244,240,230,0)    0%,
+                rgba(244,240,230,0.06) 15%,
+                rgba(244,240,230,0.16) 28%,
+                rgba(244,240,230,0.32) 42%,
+                rgba(244,240,230,0.52) 56%,
+                rgba(244,240,230,0.72) 70%,
+                rgba(244,240,230,0.88) 84%,
+                rgba(244,240,230,1)   100%
+            );
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 780px;
+        }
+
+        .hero-logo {
+            height: clamp(56px, 9vw, 82px);
+            width: auto;
+            margin-bottom: 1.6rem;
+            filter: drop-shadow(0 4px 16px rgba(26,61,32,0.18));
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2.8rem, 7.5vw, 5.8rem);
+            font-weight: 800;
+            color: var(--deep);
+            letter-spacing: -0.025em;
+            line-height: 1.04;
+        }
+
+        /* Line + dot divider */
+        .hero-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.6rem auto 0;
+            width: min(320px, 62%);
+        }
+
+        .hdl {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(26,61,32,0.32));
+        }
+
+        .hdr {
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to left, transparent, rgba(26,61,32,0.32));
+        }
+
+        .hdd {
+            width: 8px; height: 8px;
+            background: var(--deep);
+            border-radius: 50%;
+            margin: 0 6px;
+            flex-shrink: 0;
+        }
+
+        /* Rotating subtitle */
+        .hero-sub {
+            font-family: 'DM Sans', sans-serif;
+            font-size: clamp(1rem, 2.2vw, 1.25rem);
+            font-weight: 400;
+            color: var(--forest);
+            letter-spacing: 0.01em;
+            min-height: 2rem;
+            position: relative;
+            overflow: hidden;
+            margin: 1.4rem 0 2.8rem;
+        }
+
+        .rotating-words span {
+            position: absolute;
+            width: 100%;
+            left: 0;
+            opacity: 0;
+            animation: rwSpin 9s infinite;
+        }
+
+        @keyframes rwSpin {
+            0%   { opacity:0; transform:translateY(16px); }
+            6%   { opacity:1; transform:translateY(0); }
+            28%  { opacity:1; transform:translateY(0); }
+            34%  { opacity:0; transform:translateY(-16px); }
+            100% { opacity:0; }
+        }
+
+        .rotating-words span:nth-child(1) { animation-delay:0s; }
+        .rotating-words span:nth-child(2) { animation-delay:3s; }
+        .rotating-words span:nth-child(3) { animation-delay:6s; }
+
+        /* CTA row */
+        .hero-cta {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--deep);
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.975rem;
+            font-weight: 600;
+            text-decoration: none;
+            padding: 0.85rem 2.1rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 22px rgba(26,61,32,0.32);
+            transition: background 0.22s, transform 0.22s, box-shadow 0.22s;
+        }
+
+        .btn-primary:hover {
+            background: var(--forest);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(26,61,32,0.42);
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: none;
+            border: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.975rem;
+            font-weight: 500;
+            color: var(--deep);
+            text-decoration: none;
+            cursor: pointer;
+            padding: 0;
+            transition: gap 0.22s var(--ease);
+        }
+
+        .ghost-circle {
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(26,61,32,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            transition: all 0.22s;
+            flex-shrink: 0;
+            color: var(--deep);
+        }
+
+        .btn-ghost:hover { gap: 1rem; }
+        .btn-ghost:hover .ghost-circle {
+            background: var(--deep);
+            border-color: var(--deep);
+            color: white;
+        }
+
+        /* ============================================================
+           Section helpers
+        ============================================================ */
+        .s-chip {
+            display: inline-block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--forest);
+            background: rgba(26,61,32,0.07);
+            padding: 0.3rem 0.85rem;
+            border-radius: 20px;
+            margin-bottom: 0.85rem;
+        }
+
+        .s-chip.light {
+            color: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .s-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+            line-height: 1.12;
+            margin-bottom: 0.9rem;
+        }
+
+        .s-title.white { color: white; }
+
+        .s-body {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            color: var(--muted);
+            line-height: 1.76;
+            max-width: 540px;
+            margin: 0 auto;
+        }
+
+        .s-body.white { color: rgba(255,255,255,0.7); }
+
+        .s-head { text-align: center; margin-bottom: 4rem; }
+
+        /* ============================================================
+           Mission
+        ============================================================ */
+        .mission {
+            padding: 8rem 5%;
+            background: linear-gradient(180deg,
+                #F4F0E6 0%,
+                #F8F6F2 5%,
+                #FFFFFF 14%,
+                #FFFFFF 100%
+            );
+        }
+
+        .mission-quote-wrap {
+            max-width: 800px;
+            margin: 0 auto 5rem;
+            text-align: center;
+            position: relative;
+            padding: 1.5rem 3rem;
+        }
+
+        .mission-quote-wrap::before {
+            content: '\201C';
+            font-family: 'Playfair Display', serif;
+            font-size: 9rem;
+            color: rgba(26,61,32,0.06);
+            position: absolute;
+            top: -2rem; left: 1rem;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .mission-quote-wrap p {
+            font-family: 'Raleway', sans-serif;
+            font-size: clamp(1.05rem, 2.1vw, 1.35rem);
+            font-style: italic;
+            font-weight: 700;
+            color: #2C4A2E;
+            line-height: 1.95;
+            letter-spacing: 0.03em;
+            word-spacing: 0.08em;
+        }
+
+        .pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .pillar {
+            background: var(--cream);
+            border: 1px solid rgba(26,61,32,0.08);
+            border-radius: 22px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.32s var(--ease);
+        }
+
+        .pillar:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 50px rgba(26,61,32,0.1);
+            border-color: rgba(26,61,32,0.16);
+            background: white;
+        }
+
+        .pillar-icon {
+            width: 62px; height: 62px;
+            background: var(--deep);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            margin: 0 auto 1.5rem;
+        }
+
+        .pillar h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.7rem;
+            letter-spacing: -0.01em;
+        }
+
+        .pillar p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.72;
+        }
+
+        /* ============================================================
+           Initiatives
+        ============================================================ */
+        .initiatives {
+            padding: 8rem 5%;
+            background: linear-gradient(180deg, var(--white) 0%, var(--cream) 6%, var(--cream) 100%);
+        }
+
+        .inits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.75rem;
+            max-width: 1200px;
+            margin: 0 auto 5rem;
+        }
+
+        .init-card {
+            background: var(--white);
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid rgba(26,61,32,0.07);
+            box-shadow: 0 2px 10px rgba(26,61,32,0.05);
+            transition: all 0.32s var(--ease);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .init-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 22px 60px rgba(26,61,32,0.13);
+            border-color: transparent;
+        }
+
+        .init-img {
+            height: 210px;
+            overflow: hidden;
+            background: var(--cream-d);
+        }
+
+        .init-img img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s var(--ease);
+        }
+
+        .init-card:hover .init-img img { transform: scale(1.07); }
+
+        .init-body {
+            padding: 1.6rem 1.7rem 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .init-tag {
+            display: inline-block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--forest);
+            background: rgba(26,61,32,0.07);
+            padding: 0.27rem 0.7rem;
+            border-radius: 6px;
+            margin-bottom: 0.82rem;
+        }
+
+        .init-body h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.65rem;
+            letter-spacing: -0.012em;
+            line-height: 1.28;
+        }
+
+        .init-body p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.74;
+            flex-grow: 1;
+        }
+
+        /* ============================================================
+           Future Plans
+        ============================================================ */
+        .future {
+            padding: 8rem 5%;
+            background: var(--deep);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Background pattern on dark section */
+        .future::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('images/background%20pattern.avif');
+            background-size: 380px auto;
+            background-repeat: repeat;
+            opacity: 0.10;
+            pointer-events: none;
+        }
+
+        /* Radial glow */
+        .future::after {
+            content: '';
+            position: absolute;
+            top: -30%; right: -15%;
+            width: 60%; height: 100%;
+            background: radial-gradient(ellipse, rgba(90,160,90,0.08) 0%, transparent 65%);
+            pointer-events: none;
+        }
+
+        .future-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .future-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .f-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem 1.8rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s var(--ease);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .f-card:hover {
+            background: rgba(255,255,255,0.11);
+            transform: translateY(-6px);
+            box-shadow: 0 16px 44px rgba(0,0,0,0.22);
+        }
+
+        .f-icon {
+            width: 50px; height: 50px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+            margin-bottom: 1.25rem;
+        }
+
+        .f-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 0.65rem;
+            letter-spacing: -0.012em;
+        }
+
+        .f-card p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.875rem;
+            color: rgba(255,255,255,0.68);
+            line-height: 1.72;
+            flex-grow: 1;
+        }
+
+        /* Campaign CTA inside a future card */
+        .f-campaign-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+            background: linear-gradient(135deg, #7B1840 0%, #B02E58 50%, #C84470 100%);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.6rem 1.35rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 4px 18px rgba(123,24,64,0.55);
+            transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease);
+        }
+
+        .f-campaign-btn i { font-size: 0.72rem; color: #F5A8C0; }
+
+        .f-campaign-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(123,24,64,0.7);
+        }
+
+
+
+        /* ============================================================
+           Partners
+        ============================================================ */
+        .partners {
+            padding: 8rem 5%;
+            background: var(--white);
+        }
+
+        .partner-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .partner-card {
+            background: var(--cream);
+            border: 1px solid rgba(26,61,32,0.08);
+            border-radius: 22px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s var(--ease);
+        }
+
+        .partner-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 48px rgba(26,61,32,0.1);
+            border-color: rgba(26,61,32,0.14);
+            background: white;
+        }
+
+        .partner-logo {
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.3rem;
+        }
+
+        .partner-logo img {
+            max-height: 58px;
+            max-width: 180px;
+            object-fit: contain;
+        }
+
+        .partner-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.22rem;
+            font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 0.85rem;
+            letter-spacing: -0.012em;
+        }
+
+        .partner-card p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.875rem;
+            color: var(--muted);
+            line-height: 1.74;
+            margin-bottom: 1.1rem;
+        }
+
+        .partner-url {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--forest);
+            text-decoration: none;
+            transition: gap 0.22s;
+        }
+
+        .partner-url:hover { gap: 0.6rem; }
+
+        /* ============================================================
+           Quran Quote
+        ============================================================ */
+        .quran-band {
+            padding: 6rem 5%;
+            background: var(--cream);
+            text-align: center;
+        }
+
+        .quran-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            background: white;
+            border: 1px solid rgba(26,61,32,0.08);
+            border-radius: 24px;
+            padding: 3.5rem 3rem;
+        }
+
+        .quran-ref {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--forest);
+            margin-bottom: 1.4rem;
+        }
+
+        .quran-text {
+            font-family: 'Raleway', sans-serif;
+            font-size: clamp(1.0rem, 2vw, 1.28rem);
+            font-style: italic;
+            font-weight: 700;
+            color: #2C4A2E;
+            line-height: 1.95;
+            letter-spacing: 0.03em;
+            word-spacing: 0.08em;
+        }
+
+        /* ============================================================
+           Footer
+        ============================================================ */
+        footer {
+            background: var(--deep);
+            color: white;
+            padding: 5rem 5% 2.5rem;
+        }
+
+        .footer-inner { max-width: 1200px; margin: 0 auto; }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3.5rem;
+        }
+
+        /* Brand column */
+        .ft-brand { display: flex; flex-direction: column; gap: 1rem; }
+
+        .ft-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            text-decoration: none;
+        }
+
+        .ft-logo img {
+            height: 36px;
+            filter: brightness(0) invert(1);
+            opacity: 0.88;
+        }
+
+        .ft-logo-name {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: -0.01em;
+        }
+
+        .ft-tagline {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.875rem;
+            color: rgba(255,255,255,0.52);
+            line-height: 1.7;
+            max-width: 260px;
+        }
+
+        /* Contact & Social columns */
+        .ft-col h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1.1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .ft-col p {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.875rem;
+            color: rgba(255,255,255,0.65);
+            margin-bottom: 0.65rem;
+        }
+
+        .ft-col i { width: 16px; opacity: 0.6; }
+
+        .ft-social {
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .ft-social a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            color: rgba(255,255,255,0.65);
+            text-decoration: none;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.875rem;
+            transition: color 0.2s, transform 0.2s;
+            width: fit-content;
+        }
+
+        .ft-social a:hover { color: white; transform: translateX(4px); }
+        .ft-social i { font-size: 1.2rem; }
+
+        .footer-divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 2rem;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.36);
+        }
+
+        /* ============================================================
+           Scroll reveal
+        ============================================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+        }
+
+        .reveal.in { opacity: 1; transform: translateY(0); }
+        .rd1 { transition-delay: 0.1s; }
+        .rd2 { transition-delay: 0.2s; }
+        .rd3 { transition-delay: 0.3s; }
+
+        /* ============================================================
+           Responsive
+        ============================================================ */
+        @media (max-width: 900px) {
+            .nav-left, .nav-right { display: none; }
+            .nav-inner { grid-template-columns: auto 1fr auto; }
+            .nav-toggle {
+                display: flex;
+                grid-column: 1;
+                grid-row: 1;
+            }
+            .nav-logo {
+                grid-column: 2;
+                grid-row: 1;
+                justify-self: center;
+            }
+
+            .pillars,
+            .partner-grid,
+            .footer-top { grid-template-columns: 1fr; }
+
+            .hero::before { opacity: 0.5; }
+        }
+
+        @media (max-width: 560px) {
+            .quran-inner { padding: 2.5rem 1.75rem; }
+            .footer-bottom { flex-direction: column; gap: 0.4rem; text-align: center; }
+            .ar-left, .ar-right { font-size: 18vw; }
+        }
+
+        /* ============================================================
+           Mental Health Campaign — consistent with v2 design
+        ============================================================ */
+
+        /* Mascot + button wrapper */
+        .mh-float-wrap {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.75rem;
+            z-index: 998;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .mh-mascot {
+            width: 130px;
+            height: auto;
+            display: block;
+            animation: mascotFloat 3.2s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(123,24,64,0.22));
+            cursor: pointer;
+            transform-origin: bottom center;
+        }
+
+        .mh-mascot:hover {
+            animation: none;
+            transform: translateY(-6px) scale(1.04);
+            filter: drop-shadow(0 16px 28px rgba(123,24,64,0.32));
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        @keyframes mascotFloat {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50%       { transform: translateY(-9px) rotate(0.8deg); }
+        }
+
+        .mh-float-btn {
+            background: linear-gradient(135deg, #7B1840 0%, #B02E58 50%, #C84470 100%);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 0.9rem 1.75rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 28px rgba(123,24,64,0.48), 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+            white-space: nowrap;
+        }
+
+        .mh-float-btn i { font-size: 0.95rem; color: #F5A8C0; }
+
+        .mh-float-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 14px 40px rgba(123,24,64,0.62), 0 4px 12px rgba(0,0,0,0.14);
+        }
+
+        /* Overlay */
+        .mh-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,5,10,0.62);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .mh-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        /* Popup card */
+        .mh-popup {
+            background: #fff;
+            border-radius: 28px;
+            width: calc(100% - 2rem);
+            max-width: 520px;
+            overflow-x: hidden;
+            overflow-y: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            max-height: 92vh;
+            box-shadow:
+                0 0 0 1px rgba(123,24,64,0.1),
+                0 40px 100px rgba(80,10,40,0.36),
+                0 16px 40px rgba(0,0,0,0.18);
+            transform: translateY(36px) scale(0.95);
+            transition: transform 0.44s cubic-bezier(0.34,1.56,0.64,1);
+        }
+
+        .mh-popup::-webkit-scrollbar { display: none; }
+
+        .mh-overlay.open .mh-popup { transform: translateY(0) scale(1); }
+
+        /* Header */
+        .mh-popup-header {
+            background:
+                radial-gradient(ellipse 75% 45% at 50% 0%,   rgba(255,100,160,0.55) 0%, transparent 55%),
+                radial-gradient(ellipse 45% 35% at 10% 15%,  rgba(255,140,180,0.30) 0%, transparent 55%),
+                radial-gradient(ellipse 35% 30% at 90% 80%,  rgba(200,40,100,0.25) 0%, transparent 55%),
+                linear-gradient(128deg, rgba(255,180,210,0.28) 0%, transparent 38%),
+                linear-gradient(160deg,
+                    rgba(80,5,35,1.0)    0%,
+                    rgba(120,10,55,1.0) 25%,
+                    rgba(160,20,75,0.98) 55%,
+                    rgba(120,10,55,1.0) 80%,
+                    rgba(80,5,35,1.0)   100%),
+                url('images/background.png') center / cover no-repeat;
+            padding: 3.2rem 2.5rem 2.8rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mh-popup-header::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 60px;
+            background: linear-gradient(to bottom, transparent, rgba(20,4,12,0.18));
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .mh-popup-header::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('images/background%20pattern.avif');
+            background-size: 160px auto;
+            background-repeat: repeat;
+            opacity: 0.55;
+            mix-blend-mode: screen;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Arabic watermark inside popup header */
+        .mh-ar-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: clamp(52px, 13vw, 110px);
+            font-weight: 900;
+            color: rgba(255,150,190,0.22);
+            pointer-events: none;
+            user-select: none;
+            white-space: nowrap;
+            direction: rtl;
+            text-align: center;
+            letter-spacing: 0.05em;
+            z-index: 1;
+            mix-blend-mode: screen;
+        }
+
+        /* Close button */
+        .mh-close {
+            position: absolute;
+            top: 1.1rem; right: 1.1rem;
+            background: #fff;
+            border: none;
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #7B1840;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.22s, transform 0.28s;
+            z-index: 3;
+            box-shadow: 0 2px 14px rgba(0,0,0,0.22);
+        }
+
+        .mh-close:hover { background: #FAF0F4; transform: rotate(90deg); }
+
+        /* Brain icon badge */
+        .mh-brain-badge {
+            width: 84px; height: 84px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.6rem;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 0 0 6px rgba(255,255,255,0.12), 0 12px 40px rgba(20,4,14,0.42);
+        }
+
+        .mh-brain-badge i {
+            font-size: 2.1rem;
+            background: linear-gradient(135deg, #A02856 0%, #D96890 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Eyebrow */
+        .mh-eyebrow {
+            display: block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.67rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.52);
+            margin-bottom: 0.75rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header title — Outfit for v2 consistency */
+        .mh-popup-header h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.16;
+            letter-spacing: -0.022em;
+            margin-bottom: 0.8rem;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 16px rgba(0,0,0,0.3);
+        }
+
+        .mh-popup-header > p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.75);
+            line-height: 1.72;
+            max-width: 360px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Stats strip */
+        .mh-stats {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            background: #FAF0F4;
+            border-bottom: 1px solid rgba(123,24,64,0.09);
+        }
+
+        .mh-stat {
+            text-align: center;
+            padding: 1.25rem 0.5rem;
+            border-right: 1px solid rgba(123,24,64,0.07);
+        }
+
+        .mh-stat:last-child { border-right: none; }
+
+        /* Stat numbers — Outfit bold for v2 */
+        .mh-stat-num {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #7B1840;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .mh-stat-label {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.67rem;
+            color: #9A607A;
+            margin-top: 0.38rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            line-height: 1.45;
+        }
+
+        /* Body */
+        .mh-popup-body {
+            padding: 2rem 1.75rem 2.5rem;
+            background: #fff;
+        }
+
+        .mh-campaign-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.67rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: #7B1840;
+            background: #FAF0F4;
+            border: 1px solid rgba(123,24,64,0.16);
+            padding: 0.38rem 0.95rem;
+            border-radius: 20px;
+            margin-bottom: 1.3rem;
+        }
+
+        .mh-campaign-label i { font-size: 0.65rem; color: #B02E58; }
+
+        /* Body heading — Outfit for v2 */
+        .mh-popup-body h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #1C1C1E;
+            margin-bottom: 0.65rem;
+            letter-spacing: -0.018em;
+            line-height: 1.28;
+        }
+
+        .mh-popup-body > p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: #6E6E73;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .mh-divider {
+            border: none;
+            border-top: 1px solid rgba(123,24,64,0.07);
+            margin: 0 0 1.5rem;
+        }
+
+        .mh-impact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .mh-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #7B1840;
+            background: #FAF0F4;
+            border: 1px solid rgba(123,24,64,0.14);
+            padding: 0.4rem 0.95rem;
+            border-radius: 20px;
+            letter-spacing: 0.01em;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .mh-pill:hover { background: #F5E0EA; border-color: rgba(123,24,64,0.24); }
+        .mh-pill i { font-size: 0.68rem; opacity: 0.7; }
+
+        /* Objective block */
+        .mh-objective {
+            background: linear-gradient(135deg, #FDF0F4 0%, #FDF8FA 100%);
+            border: 1px solid rgba(123,24,64,0.13);
+            border-left: 4px solid #7B1840;
+            border-radius: 12px;
+            padding: 1.1rem 1.25rem;
+            margin-bottom: 1.6rem;
+        }
+
+        .mh-objective p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.88rem;
+            color: #4A1428;
+            line-height: 1.75;
+            margin: 0 !important;
+        }
+
+        /* Goals section */
+        .mh-goals-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #7B1840;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mh-goals-title i { font-size: 0.85rem; }
+
+        .mh-goals-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .mh-goal-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: #fff;
+            border: 1.5px solid rgba(123,24,64,0.10);
+            border-radius: 14px;
+            padding: 1rem 1.15rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .mh-goal-card:hover {
+            border-color: rgba(123,24,64,0.25);
+            box-shadow: 0 4px 16px rgba(123,24,64,0.08);
+        }
+
+        .mh-goal-icon {
+            width: 40px; height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #7B1840, #B02E58);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            color: #fff;
+            font-size: 0.9rem;
+            box-shadow: 0 3px 10px rgba(123,24,64,0.28);
+        }
+
+        .mh-goal-text {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.86rem;
+            color: #3A1020;
+            line-height: 1.7;
+        }
+
+        .mh-widget-wrap {
+            background: #FDF8FA;
+            border: 1px solid rgba(123,24,64,0.1);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .mh-widget-wrap dbox-widget,
+        .mh-widget-wrap iframe {
+            display: block;
+            max-width: 100% !important;
+            width: 100% !important;
+        }
+
+        @media (max-width: 560px) {
+            .mh-popup-header  { padding: 2.5rem 1.5rem 2rem; }
+            .mh-popup-header h2 { font-size: 1.45rem; }
+            .mh-popup-body    { padding: 1.6rem 1.5rem 2rem; }
+            .mh-float-btn span { display: none; }
+            .mh-float-btn     { padding: 0.9rem 1.1rem; }
+            .mh-mascot        { width: 90px; }
+        }
+
+        /* ============================================================
+           Recent Articles Carousel
+        ============================================================ */
+        .articles-section {
+            padding: 8rem 5% 7rem;
+            background: linear-gradient(180deg, var(--cream) 0%, var(--white) 6%, var(--white) 94%, var(--cream) 100%);
+            overflow: hidden;
+        }
+
+        .arc-stage {
+            position: relative;
+            height: 480px;
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arc-card {
+            position: absolute;
+            width: 300px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(26,61,32,0.07);
+            box-shadow: 0 4px 24px rgba(26,61,32,0.07);
+            transition: transform 0.6s cubic-bezier(0.4,0,0.2,1),
+                        filter 0.6s cubic-bezier(0.4,0,0.2,1),
+                        opacity 0.6s cubic-bezier(0.4,0,0.2,1),
+                        box-shadow 0.6s cubic-bezier(0.4,0,0.2,1);
+            cursor: pointer;
+            will-change: transform, filter, opacity;
+        }
+
+        /* ---- Position classes ---- */
+        .arc-card.pos-center {
+            z-index: 10;
+            transform: translateX(0) scale(1) rotate(0deg);
+            filter: none;
+            opacity: 1;
+            box-shadow: 0 24px 64px rgba(26,61,32,0.18);
+        }
+
+        .arc-card.pos-left {
+            z-index: 5;
+            transform: translateX(-280px) scale(0.80) rotate(-4deg);
+            filter: grayscale(0.75) brightness(0.88);
+            opacity: 0.82;
+        }
+
+        .arc-card.pos-right {
+            z-index: 5;
+            transform: translateX(280px) scale(0.80) rotate(4deg);
+            filter: grayscale(0.75) brightness(0.88);
+            opacity: 0.82;
+        }
+
+        .arc-card.pos-hidden-left {
+            z-index: 1;
+            transform: translateX(-500px) scale(0.62) rotate(-8deg);
+            filter: grayscale(1) brightness(0.7);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .arc-card.pos-hidden-right {
+            z-index: 1;
+            transform: translateX(500px) scale(0.62) rotate(8deg);
+            filter: grayscale(1) brightness(0.7);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* ---- Card internals ---- */
+        .arc-img {
+            height: 188px;
+            overflow: hidden;
+            background: var(--cream-d);
+            position: relative;
+        }
+
+        .arc-img img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 0.55s var(--ease);
+        }
+
+        .arc-card.pos-center:hover .arc-img img { transform: scale(1.05); }
+
+        /* Donate-style green button overlay on center card */
+        .arc-donate-badge {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--deep);
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.42rem 1.1rem;
+            border-radius: 50px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .arc-card.pos-center:hover .arc-donate-badge { opacity: 1; }
+
+        .arc-body {
+            padding: 1.4rem 1.6rem 1.75rem;
+        }
+
+        .arc-tag {
+            display: inline-block;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.63rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--forest);
+            background: rgba(26,61,32,0.08);
+            padding: 0.22rem 0.65rem;
+            border-radius: 6px;
+            margin-bottom: 0.72rem;
+        }
+
+        .arc-body h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: var(--ink);
+            line-height: 1.32;
+            margin-bottom: 0.55rem;
+            letter-spacing: -0.012em;
+        }
+
+        .arc-body p {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.835rem;
+            color: var(--muted);
+            line-height: 1.68;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .arc-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: var(--forest);
+            text-decoration: none;
+            transition: gap 0.22s;
+        }
+        .arc-link:hover { gap: 0.62rem; color: var(--deep); }
+
+        /* ---- Dots ---- */
+        .arc-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.48rem;
+            margin-top: 2.5rem;
+        }
+
+        .arc-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: rgba(26,61,32,0.2);
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: all 0.35s var(--ease);
+            flex-shrink: 0;
+        }
+
+        .arc-dot.active {
+            width: 26px;
+            border-radius: 4px;
+            background: var(--deep);
+        }
+
+        /* ---- View-all CTA ---- */
+        .arc-cta {
+            text-align: center;
+            margin-top: 2.8rem;
+        }
+
+        /* ---- Prev/Next arrow buttons ---- */
+        .arc-arrows {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .arc-arrow {
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(26,61,32,0.22);
+            background: none;
+            color: var(--ink);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.22s;
+        }
+        .arc-arrow:hover {
+            background: var(--deep);
+            border-color: var(--deep);
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .arc-stage { height: 420px; }
+            .arc-card { width: 260px; }
+            .arc-card.pos-left  { transform: translateX(-220px) scale(0.78) rotate(-3.5deg); }
+            .arc-card.pos-right { transform: translateX(220px)  scale(0.78) rotate(3.5deg); }
+        }
+
+        @media (max-width: 560px) {
+            .arc-stage { height: 380px; }
+            .arc-card { width: 86vw; max-width: 300px; }
+            .arc-card.pos-left  { transform: translateX(-68vw) scale(0.72) rotate(-3deg); }
+            .arc-card.pos-right { transform: translateX(68vw)  scale(0.72) rotate(3deg); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================================================================
+     NAVBAR
+================================================================ -->
+<nav id="navbar">
+    <div class="nav-inner">
+
+        <div class="nav-left">
+            <a href="articles.html" class="nav-link">Articles</a>
+            <a href="#initiatives" class="nav-link">Initiatives</a>
+            <a href="#mission" class="nav-link">Mission</a>
+        </div>
+
+        <a href="#home" class="nav-logo">
+            <img src="images/logo.png.png" alt="Rehmat-O-Noor">
+            <span class="nav-logo-name">Rehmat-O-Noor</span>
+        </a>
+
+        <div class="nav-right">
+            <a href="#partners" class="nav-link">Partners</a>
+            <a href="#contact" class="nav-link">Contact</a>
+            <a href="tel:+15085238724" class="nav-phone" title="+1 508-523-8724">
+                <i class="fas fa-phone"></i>
+            </a>
+            <a href="https://donorbox.org/rehmat-o-noor?" class="nav-donate" target="_blank">
+                <i class="fas fa-heart" style="font-size:0.72rem;"></i> Donate
+            </a>
+        </div>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+    </div>
+</nav>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobileNav">
+    <a href="articles.html"  onclick="closeMob()">Articles</a>
+    <a href="#initiatives"   onclick="closeMob()">Initiatives</a>
+    <a href="#mission"       onclick="closeMob()">Mission</a>
+    <a href="#partners"      onclick="closeMob()">Partners</a>
+    <a href="#contact"       onclick="closeMob()">Contact</a>
+    <a href="https://donorbox.org/rehmat-o-noor?" target="_blank">Donate</a>
+</div>
+
+
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section class="hero" id="home">
+    <!-- رحمت و نور — centered Arabic watermark -->
+    <div class="ar-left"  aria-hidden="true"></div>
+    <div class="ar-right" aria-hidden="true"></div>
+    <div class="ar-watermark" aria-hidden="true">رحمت و نور</div>
+    <div class="hero-shine" aria-hidden="true"></div>
+
+    <div class="hero-content">
+        <img src="images/logo.png.png" alt="Rehmat-O-Noor" class="hero-logo">
+
+        <h1>Rehmat-O-Noor</h1>
+
+        <div class="hero-divider">
+            <span class="hdl"></span>
+            <span class="hdd"></span>
+            <span class="hdr"></span>
+        </div>
+
+        <div class="hero-sub">
+            <div class="rotating-words">
+                <span>Empowering Through Education</span>
+                <span>Building Better Futures</span>
+                <span>Creating Sustainable Change</span>
+            </div>
+        </div>
+
+        <div class="hero-cta" id="donate" style="justify-content:center;">
+            <script type="text/javascript" defer src="https://donorbox.org/install-popup-button.js" id="donorbox-popup-button-installer"></script>
+            <a class="btn-primary dbox-donation-button"
+               href="https://donorbox.org/rehmat-o-noor?"
+               style="background:var(--deep);color:white;text-decoration:none;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:0.5rem;font-size:0.975rem;border-radius:50px;padding:0.85rem 2.1rem;font-weight:600;box-shadow:0 4px 22px rgba(26,61,32,0.32);">
+                <i class="fas fa-heart" style="font-size:0.75rem;"></i> Donate
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     MISSION
+================================================================ -->
+<section class="mission" id="mission">
+    <div class="s-head reveal">
+        <span class="s-chip">Who We Are</span>
+        <h2 class="s-title">Our Mission</h2>
+    </div>
+
+    <div class="mission-quote-wrap reveal">
+        <p>Our mission is to help and empower individuals in underdeveloped areas of Pakistan by providing them with modern education, financial security, and physical/mental well-being.</p>
+    </div>
+
+    <div class="pillars">
+        <div class="pillar reveal rd1">
+            <div class="pillar-icon"><i class="fas fa-graduation-cap"></i></div>
+            <h3>Modern Education</h3>
+            <p>Providing access to quality education through schools, scholarships, and technology integration</p>
+        </div>
+
+        <div class="pillar reveal rd2">
+            <div class="pillar-icon"><i class="fas fa-hand-holding-usd"></i></div>
+            <h3>Financial Security</h3>
+            <p>Empowering individuals with resources, training, and opportunities for economic independence</p>
+        </div>
+
+        <div class="pillar reveal rd3">
+            <div class="pillar-icon"><i class="fas fa-heartbeat"></i></div>
+            <h3>Physical &amp; Mental Well-being</h3>
+            <p>Ensuring access to healthcare, mental health support, and overall wellness services</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     INITIATIVES
+================================================================ -->
+<section class="initiatives" id="initiatives">
+    <div class="s-head reveal">
+        <span class="s-chip">What We Do</span>
+        <h2 class="s-title">Current Initiatives</h2>
+        <p class="s-body">From opening schools in remote areas to covering medical bills — every initiative is a step toward lasting change.</p>
+    </div>
+
+    <div class="inits-grid">
+        <div class="init-card reveal rd1">
+            <div class="init-img">
+                <img src="images/opening schools.png" alt="Opening Schools">
+            </div>
+            <div class="init-body">
+                <span class="init-tag">Education</span>
+                <h3>Opening Schools</h3>
+                <p>Our partnership with Takmil has allowed us to sponsor multiple schools in remote/underdeveloped areas (Rawalpindi and Khushab). We provide iPads with educational videos, workbooks, stationery, and projectors.</p>
+            </div>
+        </div>
+
+        <div class="init-card reveal rd2">
+            <div class="init-img">
+                <img src="images/education,scholership.jpg" alt="Scholarships">
+            </div>
+            <div class="init-body">
+                <span class="init-tag">Education</span>
+                <h3>Scholarships</h3>
+                <p>We provide monthly scholarships to low-income students with passion. These scholarships range from elementary to postgraduate education.</p>
+            </div>
+        </div>
+
+        <div class="init-card reveal rd1">
+            <div class="init-img">
+                <img src="images/tractor.jpg" alt="Financial Resources">
+            </div>
+            <div class="init-body">
+                <span class="init-tag">Financial Security</span>
+                <h3>Resources</h3>
+                <p>We provide resources for low-income individuals to transition from working under others to working independently, including zero-interest loans for start-ups.</p>
+            </div>
+        </div>
+
+        <div class="init-card reveal rd2">
+            <div class="init-img">
+                <img src="images/hospital bills.jpg" alt="Healthcare">
+            </div>
+            <div class="init-body">
+                <span class="init-tag">Well-Being</span>
+                <h3>Hospital Bills</h3>
+                <p>Our partnership with Mentor Health allows us to pay for surgeries, medicine, and healthcare costs for individuals who cannot otherwise afford it.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     RECENT ARTICLES
+================================================================ -->
+<section class="articles-section" id="articles-home">
+    <div class="s-head reveal">
+        <span class="s-chip">Latest Insights</span>
+        <h2 class="s-title">Recent Articles</h2>
+        <p class="s-body">Stories, updates and insights from our work on the ground in Pakistan.</p>
+    </div>
+
+    <div class="arc-stage" id="arcStage">
+
+        <!-- Card 0 -->
+        <div class="arc-card pos-hidden-left" data-idx="0">
+            <div class="arc-img">
+                <img src="images/hospital bills.jpg" alt="Healthcare">
+                <span class="arc-donate-badge">Read Article</span>
+            </div>
+            <div class="arc-body">
+                <span class="arc-tag">Well-Being</span>
+                <h3>A Partnership Built on Care: Mentor Health Initiative</h3>
+                <p>Our collaboration with Mentor Health has enabled us to cover surgeries and medical costs for individuals who can't afford care.</p>
+                <a href="articles.html" class="arc-link">Read More <i class="fas fa-arrow-right" style="font-size:0.7rem;"></i></a>
+            </div>
+        </div>
+
+        <!-- Card 1 — default left -->
+        <div class="arc-card pos-left" data-idx="1">
+            <div class="arc-img">
+                <img src="images/well being voilence.jpg" alt="Mental Health">
+                <span class="arc-donate-badge">Read Article</span>
+            </div>
+            <div class="arc-body">
+                <span class="arc-tag">Well-Being</span>
+                <h3>The Invisible Scars: Mental Health in Rural Pakistan</h3>
+                <p>Mental health remains one of the most overlooked crises in rural Pakistan. We explore the root causes and what RON is doing to help.</p>
+                <a href="articles.html" class="arc-link">Read More <i class="fas fa-arrow-right" style="font-size:0.7rem;"></i></a>
+            </div>
+        </div>
+
+        <!-- Card 2 — default center -->
+        <div class="arc-card pos-center" data-idx="2">
+            <div class="arc-img">
+                <img src="images/opening schools.png" alt="Opening Schools">
+                <span class="arc-donate-badge">Read Article</span>
+            </div>
+            <div class="arc-body">
+                <span class="arc-tag">Education</span>
+                <h3>Opening Doors: Our School Sponsorship Program</h3>
+                <p>From iPads to projectors — how we're transforming learning in remote communities by partnering with Takmil Foundation.</p>
+                <a href="articles.html" class="arc-link">Read More <i class="fas fa-arrow-right" style="font-size:0.7rem;"></i></a>
+            </div>
+        </div>
+
+        <!-- Card 3 — default right -->
+        <div class="arc-card pos-right" data-idx="3">
+            <div class="arc-img">
+                <img src="images/tractor.jpg" alt="Financial Empowerment">
+                <span class="arc-donate-badge">Read Article</span>
+            </div>
+            <div class="arc-body">
+                <span class="arc-tag">Financial Security</span>
+                <h3>From Farm to Independence: Financial Empowerment</h3>
+                <p>Zero-interest loans and resource grants are helping families in rural Pakistan move from dependency to self-sufficiency.</p>
+                <a href="articles.html" class="arc-link">Read More <i class="fas fa-arrow-right" style="font-size:0.7rem;"></i></a>
+            </div>
+        </div>
+
+        <!-- Card 4 — default hidden right -->
+        <div class="arc-card pos-hidden-right" data-idx="4">
+            <div class="arc-img">
+                <img src="images/education,scholership.jpg" alt="Education">
+                <span class="arc-donate-badge">Read Article</span>
+            </div>
+            <div class="arc-body">
+                <span class="arc-tag">Education</span>
+                <h3>Breaking the Cycle: How Education Changes Everything</h3>
+                <p>Monthly scholarships from elementary to post-graduate level are reshaping generational trajectories across Pakistan.</p>
+                <a href="articles.html" class="arc-link">Read More <i class="fas fa-arrow-right" style="font-size:0.7rem;"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Prev / Next arrows -->
+    <div class="arc-arrows">
+        <button class="arc-arrow" id="arcPrev" aria-label="Previous">
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <button class="arc-arrow" id="arcNext" aria-label="Next">
+            <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <!-- Dots -->
+    <div class="arc-dots" id="arcDots">
+        <button class="arc-dot"        data-i="0"></button>
+        <button class="arc-dot"        data-i="1"></button>
+        <button class="arc-dot active" data-i="2"></button>
+        <button class="arc-dot"        data-i="3"></button>
+        <button class="arc-dot"        data-i="4"></button>
+    </div>
+
+    <!-- View all -->
+    <div class="arc-cta">
+        <a href="articles.html" class="btn-primary" style="display:inline-flex; gap:0.5rem; align-items:center;">
+            View All Articles
+            <i class="fas fa-arrow-right" style="font-size:0.76rem;"></i>
+        </a>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     FUTURE PLANS
+================================================================ -->
+<section class="future" id="future">
+    <div class="future-inner">
+        <div class="s-head reveal">
+            <span class="s-chip light">Looking Ahead</span>
+            <h2 class="s-title white">Future Plans</h2>
+            <p class="s-body white">Discover our upcoming initiatives and how we plan to expand our impact</p>
+        </div>
+
+        <div class="future-grid">
+            <div class="f-card reveal rd1">
+                <div class="f-icon"><i class="fas fa-school"></i></div>
+                <h3>Education: More Schools</h3>
+                <p>We aim to sponsor more schools in remote/underdeveloped areas and work with Takmil to develop advanced teaching methods utilizing technology.</p>
+            </div>
+
+            <div class="f-card reveal rd2">
+                <div class="f-icon"><i class="fas fa-briefcase"></i></div>
+                <h3>Financial Security: Career Center</h3>
+                <p>We plan to open a career center that will help individuals search and apply for jobs or start their own businesses if they show potential.</p>
+            </div>
+
+            <div class="f-card reveal rd1">
+                <div class="f-icon"><i class="fas fa-brain"></i></div>
+                <h3>Well-Being: Mental Health</h3>
+                <p>We hope to branch out into mental health by setting up a reliable/accessible hotline, requiring substantial manpower, training, and widespread marketing.</p>
+                <button class="f-campaign-btn" onclick="openMHPopup()">
+                    <i class="fas fa-brain"></i> Support This Campaign
+                </button>
+            </div>
+
+            <div class="f-card reveal rd2">
+                <div class="f-icon"><i class="fas fa-home"></i></div>
+                <h3>Well-Being: Violence Shelters</h3>
+                <p>We plan to open shelters where victims of violence can seek legal, financial, medical assistance, and counseling.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     PARTNERS
+================================================================ -->
+<section class="partners" id="partners">
+    <div class="s-head reveal">
+        <span class="s-chip">Collaborations</span>
+        <h2 class="s-title">Our Partners</h2>
+        <p class="s-body">Working together with trusted organizations to amplify our impact across Pakistan.</p>
+    </div>
+
+    <div class="partner-grid">
+        <div class="partner-card reveal rd1">
+            <div class="partner-logo">
+                <img src="images/mentorhealthlimited_logo.jpeg" alt="Mentor Health">
+            </div>
+            <h3>Mentor Health</h3>
+            <p>Our partnership with Mentor Health (a Pakistani organization dedicated to expanding access to healthcare) has allowed us to pay for several individuals' surgery, medicine, and other healthcare costs who could not otherwise afford it.</p>
+            <a href="https://thementorhealth.com/" class="partner-url" target="_blank">
+                Visit Mentor Health <i class="fas fa-arrow-right" style="font-size:0.72rem;"></i>
+            </a>
+        </div>
+
+        <div class="partner-card reveal rd2">
+            <div class="partner-logo">
+                <img src="images/takmeel.jpeg" alt="Takmil Foundation">
+            </div>
+            <h3>Takmil Foundation</h3>
+            <p>Our partnership with Takmil has allowed us to sponsor multiple schools in remote/underdeveloped areas. Rehmat-O-Noor has paid for iPads with prerecorded educational videos, workbooks and stationery, as well as projectors.</p>
+            <a href="https://takmil.org/" class="partner-url" target="_blank">
+                Visit Takmil Foundation <i class="fas fa-arrow-right" style="font-size:0.72rem;"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     QURAN QUOTE
+================================================================ -->
+<div class="quran-band">
+    <div class="quran-inner reveal">
+        <p class="quran-ref">Surah Baqarah 2:274</p>
+        <p class="quran-text">"Those who spend their wealth in charity day and night, openly or secretly, will receive a reward from their Lord and will have no fear or grief."</p>
+    </div>
+</div>
+
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer id="contact">
+    <div class="footer-inner">
+        <div class="footer-top">
+            <div class="ft-brand">
+                <a href="#home" class="ft-logo">
+                    <img src="images/logo.png.png" alt="Rehmat-O-Noor">
+                    <span class="ft-logo-name">Rehmat-O-Noor</span>
+                </a>
+                <p class="ft-tagline">Empowering individuals in underdeveloped areas of Pakistan through education, financial security, and well-being.</p>
+            </div>
+
+            <div class="ft-col">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-envelope"></i> rehmatonoor@gmail.com</p>
+                <p><i class="fas fa-phone"></i> +1 508-523-8724</p>
+            </div>
+
+            <div class="ft-col">
+                <h4>Follow Us</h4>
+                <div class="ft-social">
+                    <a href="https://www.linkedin.com/company/rehmat-o-noor/posts/?feedView=all" target="_blank">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="footer-bottom">
+            <span>Copyright &copy; Rehmat-O-Noor 2024</span>
+            <span>Design: Rehmat-O-Noor</span>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ================================================================
+     MASCOT + FLOATING BUTTON
+================================================================ -->
+<div class="mh-float-wrap">
+    <img
+        src="images/boy.png"
+        alt="Support mental health"
+        class="mh-mascot"
+        onclick="openMHPopup()"
+        title="Click to support our Mental Health Campaign!"
+    >
+    <button class="mh-float-btn" onclick="openMHPopup()" aria-label="Support Mental Health Campaign">
+        <i class="fas fa-brain"></i>
+        <span>Mental Health Campaign</span>
+    </button>
+</div>
+
+<!-- ================================================================
+     MENTAL HEALTH POPUP
+================================================================ -->
+<div class="mh-overlay" id="mhOverlay" onclick="handleOverlayClick(event)">
+    <div class="mh-popup" id="mhPopup">
+
+        <!-- Header -->
+        <div class="mh-popup-header">
+            <div class="mh-ar-watermark" aria-hidden="true">رحمت و نور</div>
+            <button class="mh-close" onclick="closeMHPopup()" aria-label="Close">&#10005;</button>
+            <div class="mh-brain-badge">
+                <i class="fas fa-brain"></i>
+            </div>
+            <span class="mh-eyebrow">Rehmat-O-Noor Initiative</span>
+            <h2>Mental Health Education Campaign</h2>
+            <p>Help us build a reliable, accessible mental health support system for underserved communities in Pakistan.</p>
+        </div>
+
+
+        <!-- Body -->
+        <div class="mh-popup-body">
+            <span class="mh-campaign-label">
+                <i class="fas fa-circle"></i> Active Campaign
+            </span>
+
+            <h3>Creating Healthier Schools in Pakistan</h3>
+
+            <!-- Objective -->
+            <div class="mh-objective">
+                <p><strong>Overall Objective:</strong> To create a healthier school environment by addressing the mental health needs of both students and teachers, reducing the impact of negative experiences, and promoting resilience.</p>
+            </div>
+
+            <!-- Impact pills -->
+            <div class="mh-impact-row">
+                <span class="mh-pill"><i class="fas fa-school"></i> Schools</span>
+                <span class="mh-pill"><i class="fas fa-chalkboard-teacher"></i> Teachers</span>
+                <span class="mh-pill"><i class="fas fa-user-graduate"></i> Students</span>
+                <span class="mh-pill"><i class="fas fa-users"></i> Parents</span>
+                <span class="mh-pill"><i class="fas fa-heart"></i> Well-Being</span>
+            </div>
+
+            <hr class="mh-divider">
+
+            <!-- Goals -->
+            <div class="mh-goals-title">
+                <i class="fas fa-bullseye"></i> Our Goals
+            </div>
+
+            <div class="mh-goals-grid">
+                <div class="mh-goal-card">
+                    <div class="mh-goal-icon"><i class="fas fa-book-reader"></i></div>
+                    <div class="mh-goal-text">Educate school administrators, teachers, students, and parents about how to respond to prominent issues affecting mental health — including drugs and sexual harassment.</div>
+                </div>
+                <div class="mh-goal-card">
+                    <div class="mh-goal-icon"><i class="fas fa-hands-helping"></i></div>
+                    <div class="mh-goal-text">Inspire teachers to support students beyond academics and connect them to the right resources when they need help.</div>
+                </div>
+                <div class="mh-goal-card">
+                    <div class="mh-goal-icon"><i class="fas fa-user-tie"></i></div>
+                    <div class="mh-goal-text">Get schools to hire school counselors part-time or full-time to provide professional mental health support on campus.</div>
+                </div>
+                <div class="mh-goal-card">
+                    <div class="mh-goal-icon"><i class="fas fa-door-open"></i></div>
+                    <div class="mh-goal-text">Have each school create a safe, confidential space where students can come with any issues they are facing — free of judgment.</div>
+                </div>
+                <div class="mh-goal-card">
+                    <div class="mh-goal-icon"><i class="fas fa-user-shield"></i></div>
+                    <div class="mh-goal-text">Appoint a dedicated Mental Health Focal Person — a specially trained teacher — in every school to be a point of contact for students in need.</div>
+                </div>
+                <div class="mh-goal-card">
+                    <div class="mh-goal-icon"><i class="fas fa-spa"></i></div>
+                    <div class="mh-goal-text">Support teachers' own mental health through training, stress management workshops, and peer-support groups — so they can guide students effectively and manage their own challenges.</div>
+                </div>
+            </div>
+
+            <hr class="mh-divider">
+
+            <div class="mh-widget-wrap">
+                <script src="https://donorbox.org/widgets.js" type="module" async></script>
+                <dbox-widget campaign="ronmentalhealth" type="donation_form" enable-auto-scroll="true"></dbox-widget>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+    /* ── Mental Health Popup — defined first so always available ── */
+    function openMHPopup() {
+        document.getElementById('mhOverlay').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeMHPopup() {
+        document.getElementById('mhOverlay').classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    function handleOverlayClick(e) {
+        if (e.target === document.getElementById('mhOverlay')) closeMHPopup();
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMHPopup(); });
+
+    /* ════════════════════════════════════════════════════════════
+       3-COLOR ADAPTIVE NAVBAR  — real-time scroll interpolation
+       ════════════════════════════════════════════════════════════ */
+    (function () {
+        const nav   = document.getElementById('navbar');
+        const NAV_H = 72;          // navbar height px
+        const BLEND = 160;         // px of crossfade overlap between zones
+
+        /* ── THE 3 PRIMARY COLORS ──────────────────────────────────
+           Zone 1 · HERO      : transparent (merges with gradient)
+           Zone 2 · LIGHT     : warm cream frosted glass
+           Zone 3 · DARK      : deep forest green frosted glass     */
+        const ZONES = {
+            hero:  { r:248, g:250, b:246, a:0,    blur:0,  sat:100, textDark:true  },
+            light: { r:244, g:240, b:230, a:0.90, blur:22, sat:190, textDark:true  },
+            dark:  { r:18,  g:48,  b:21,  a:0.86, blur:22, sat:160, textDark:false },
+        };
+
+        /* Map every section id → which zone it belongs to */
+        const SECTION_ZONE = {
+            'home':          'hero',
+            'mission':       'light',
+            'initiatives':   'light',
+            'articles-home': 'light',
+            'future':        'dark',
+            'partners':      'light',
+            'contact':       'dark',
+        };
+
+        /* Build ordered list of sections */
+        const sections = Object.keys(SECTION_ZONE)
+            .map(id => ({ el: document.getElementById(id), zone: SECTION_ZONE[id] }))
+            .filter(s => s.el);
+
+        /* ── Math helpers ─────────────────────────────────────────── */
+        const lerp       = (a, b, t) => a + (b - a) * t;
+        const smoothstep = t => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+
+        function lerpZone(A, B, rawT) {
+            const t = smoothstep(rawT);
+            return {
+                r: lerp(A.r, B.r, t),  g: lerp(A.g, B.g, t),  b: lerp(A.b, B.b, t),
+                a: lerp(A.a, B.a, t),
+                blur: lerp(A.blur, B.blur, t),
+                sat:  lerp(A.sat,  B.sat,  t),
+                textDark: rawT < 0.5 ? A.textDark : B.textDark,
+            };
+        }
+
+        /* ── Apply computed style to navbar ───────────────────────── */
+        function applyZone(z) {
+            const a   = +z.a.toFixed(4);
+            const r   = Math.round(z.r), g = Math.round(z.g), b = Math.round(z.b);
+            const blur = z.blur.toFixed(1);
+            const sat  = Math.round(z.sat);
+
+            nav.style.background        = `rgba(${r},${g},${b},${a})`;
+            nav.style.backdropFilter    = a > 0.02 ? `blur(${blur}px) saturate(${sat}%)` : 'none';
+            nav.style.webkitBackdropFilter = nav.style.backdropFilter;
+            nav.style.borderBottom      = a > 0.08
+                ? `1px solid rgba(${z.textDark ? '26,61,32' : '255,255,255'},${(a * 0.09).toFixed(3)})`
+                : 'none';
+            nav.style.boxShadow         = a > 0.15
+                ? `0 1px 28px rgba(0,0,0,${(a * 0.09).toFixed(3)})`
+                : 'none';
+
+            nav.classList.toggle('mode-dark',  !z.textDark);
+            nav.classList.toggle('mode-light',  z.textDark && a > 0.04);
+        }
+
+        /* ── Main update — called on every scroll tick ────────────── */
+        function update() {
+            /* Find which section's top is above (or at) the navbar */
+            let idx = 0;
+            for (let i = 0; i < sections.length; i++) {
+                if (sections[i].el.getBoundingClientRect().top <= NAV_H) idx = i;
+            }
+
+            const curr = ZONES[sections[idx].zone];
+            const nextSec = sections[idx + 1];
+
+            if (!nextSec) { applyZone(curr); return; }
+
+            const next    = ZONES[nextSec.zone];
+            const nextTop = nextSec.el.getBoundingClientRect().top;
+
+            /* Start blending BLEND px before next section reaches the navbar */
+            if (nextTop < NAV_H + BLEND) {
+                const t = 1 - (nextTop - NAV_H) / BLEND;   // 0→1 as section arrives
+                applyZone(lerpZone(curr, next, t));
+            } else {
+                applyZone(curr);
+            }
+        }
+
+        window.addEventListener('scroll', update, { passive: true });
+        update(); // initialise on page load
+    })();
+
+    /* Mobile nav */
+    const toggle  = document.getElementById('navToggle');
+    const mobNav  = document.getElementById('mobileNav');
+
+    toggle.addEventListener('click', e => {
+        e.stopPropagation();
+        const open = mobNav.classList.toggle('open');
+        toggle.innerHTML = open ? '&#10005;' : '&#9776;';
+    });
+
+    document.addEventListener('click', e => {
+        if (!mobNav.contains(e.target) && !toggle.contains(e.target)) closeMob();
+    });
+
+    function closeMob() {
+        mobNav.classList.remove('open');
+        toggle.innerHTML = '&#9776;';
+    }
+
+    /* Scroll reveal */
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('in'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    /* Smooth scroll */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e) {
+            const t = document.querySelector(this.getAttribute('href'));
+            if (t) { e.preventDefault(); t.scrollIntoView({ behavior:'smooth', block:'start' }); }
+        });
+    });
+
+    /* =====================================================
+       Article Carousel
+    ===================================================== */
+    (function () {
+        const TOTAL = 5;
+        const cards = Array.from(document.querySelectorAll('#arcStage .arc-card'));
+        const dots  = Array.from(document.querySelectorAll('#arcDots .arc-dot'));
+        const POSITIONS = ['pos-hidden-left', 'pos-left', 'pos-center', 'pos-right', 'pos-hidden-right'];
+
+        // Order map: offset → class
+        // 0 = center, 1 = right, 2 = hidden-right, 3 = hidden-left, 4 = left
+        const ORDER = ['pos-center', 'pos-right', 'pos-hidden-right', 'pos-hidden-left', 'pos-left'];
+
+        let current = 2; // card index that starts at center
+        let timer;
+
+        function render(centerIdx) {
+            cards.forEach((card, i) => {
+                card.classList.remove(...POSITIONS);
+                const offset = ((i - centerIdx) % TOTAL + TOTAL) % TOTAL;
+                card.classList.add(ORDER[offset]);
+            });
+            dots.forEach((d, i) => d.classList.toggle('active', i === centerIdx));
+        }
+
+        function goto(idx) {
+            current = ((idx % TOTAL) + TOTAL) % TOTAL;
+            render(current);
+            resetTimer();
+        }
+
+        function next() { goto(current + 1); }
+        function prev() { goto(current - 1); }
+
+        function resetTimer() {
+            clearInterval(timer);
+            timer = setInterval(next, 4500);
+        }
+
+        /* Wire dots */
+        dots.forEach((d, i) => d.addEventListener('click', () => goto(i)));
+
+        /* Wire arrows */
+        document.getElementById('arcPrev').addEventListener('click', prev);
+        document.getElementById('arcNext').addEventListener('click', next);
+
+        /* Wire card clicks → bring to center */
+        cards.forEach((card, i) => {
+            card.addEventListener('click', () => {
+                if (!card.classList.contains('pos-center')) goto(i);
+            });
+        });
+
+        /* Touch / drag swipe */
+        let startX = 0;
+        const stage = document.getElementById('arcStage');
+        stage.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive:true });
+        stage.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 40) dx < 0 ? next() : prev();
+        });
+
+        /* Init */
+        render(current);
+        resetTimer();
+    })();
+
+</script>
+</body>
+</html>
